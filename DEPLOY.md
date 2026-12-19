@@ -5,7 +5,9 @@ Customer-facing stock depends on the catalog `Library` code:
 - **A01 and A02:** `In stock (Orlando, Florida): Yes` or `No`, with lead time **about 1 business day**.
 - **A03** (and A04, the same extended bucket used by list search): **Extended overseas stock**, lead time **1-3 weeks**. These rows are not labeled Orlando, even if an older stock column says Yes.
 
-The public JSON is **A01 + A02 only** (full A01 + full A02, 194,361 products, from Helix `catalog.db`). It does not currently contain A03 rows. Remaining milligrams are not shown.
+The public JSON is **A01 + A02 only** (full A01 + full A02, 194,361 source rows, from Helix `catalog.db`). It does not currently contain A03 rows. Remaining milligrams are not shown.
+
+Customer-facing search keeps only official TimTec catalog IDs (`ST`, `STA`, `STY`, `STX`, `HTS`, `SBB`, including `ST4`/`ST5` IDs). Supplier and alternate IDs such as `STT-`, `BBV-`, `BBS-`, `UZI/`, `A…/…`, asterisk-prefixed IDs, and numeric-only IDs are excluded at load time. After that filter the assistant lists **162,673** products.
 
 Contact on the page is TimTec, LLC, 1950 East Irlo Bronson Memorial Highway, Suite 301, Kissimmee, Florida 34744, phone 302-292-8500, fax 302-292-8520, timtec@timtec.org, www.timtec.org. CoA and SDS links open `https://structure.timtec.org/api/coa/pdf?id=` and `https://structure.timtec.org/api/msds/pdf?id=`.
 
@@ -114,10 +116,10 @@ stays in the repo for local clones.
 
 - Home page: `https://<service>.onrender.com/`
 - Catalog JSON: `https://<service>.onrender.com/catalog/TimTec_CATALOG_SOURCE.json`
-- Search `ST091907` or `ST082075` (TimTec ID), an exact SMILES string, or an
-  IUPAC substring. The first load downloads the full catalog; later visits
-  can use the browser cache (Render sets a 1-day `Cache-Control` on
-  `/catalog/*`).
+- Search `ST091907` or `ST082075` (TimTec ID), a partial ID such as `ST0919`,
+  an exact SMILES string, or an IUPAC substring. Broad matches show 12 cards
+  at a time with **Show more**. The first load downloads the full catalog;
+  later visits can use the browser cache.
 
 ### Render free-tier caveats
 
@@ -174,7 +176,7 @@ file.
 1. Merge the pull request into `main`.
 2. In the [Render dashboard](https://dashboard.render.com), open **timtec-catalog-bot**.
 3. If auto-deploy is on for `main`, wait for the deploy that the merge starts. Otherwise choose **Manual Deploy** → **Deploy latest commit**.
-4. When the deploy is live, hard-refresh `/`. `index.html` and `/` are sent with `Cache-Control: no-cache`. Confirm the footer is Suite 301, Kissimmee, then search `ST091907` (A01, Orlando Yes, about 1 business day) and open its CoA PDF link.
+4. When the deploy is live, hard-refresh `/`. `index.html` and `/` are sent with `Cache-Control: no-cache`. Confirm the footer is Suite 301, Kissimmee, then search `ST091907` (A01, Orlando Yes, about 1 business day), confirm `ST0919` returns partial ID matches, and open the `ST091907` CoA PDF link.
 5. Do not add a catch-all rewrite of `/*` to `/index.html`. That would break `/catalog/...`. CoA and SDS PDFs stay on `structure.timtec.org`.
 
 ## 6. What you do not need
