@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -27,6 +28,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = REPO_ROOT / "catalog" / "TimTec_CATALOG_SOURCE.json"
 SAMPLE = REPO_ROOT / "scripts" / "sample_catalog.json"
+TIMTEC_ID = re.compile(r"^(STA|STY|STX|HTS|SBB|ST)\d+$", re.I)
 
 
 def parse_args() -> argparse.Namespace:
@@ -54,6 +56,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Write minified JSON (same products, smaller file).",
     )
+    parser.add_argument(
+        "--timtec-ids-only",
+        action="store_true",
+        help="Keep only official TimTec catalog IDs (ST/STA/STY/STX/HTS/SBB + digits).",
+    )
     return parser.parse_args()
 
 
@@ -67,7 +74,7 @@ def main() -> int:
     output = args.output.expanduser()
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    if not args.limit and not args.compact:
+    if not args.limit and not args.compact and not args.timtec_ids_only:
         shutil.copyfile(source, output)
         print(f"Copied {source} -> {output} ({output.stat().st_size} bytes).")
         return 0
@@ -78,6 +85,15 @@ def main() -> int:
     if not isinstance(catalog, list):
         print("Catalog source must be a JSON array of products.", file=sys.stderr)
         return 1
+
+    if args.timtec_ids_only:
+        before = len(catalog)
+        catalog = [
+            row
+            for row in catalog
+            if TIMTEC_ID.match(str(row.get("TimTec_ID", "")).strip())
+        ]
+        print(f"Kept {len(catalog)} TimTec IDs; excluded {before - len(catalog)} other IDs.")
 
     if args.limit and args.limit > 0:
         catalog = catalog[: args.limit]
