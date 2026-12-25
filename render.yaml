@@ -2,7 +2,7 @@ services:
   - type: web
     name: timtec-catalog-bot
     runtime: static
-    buildCommand: mkdir -p catalog && curl -fsSL -o catalog/TimTec_CATALOG_SOURCE.json "https://media.githubusercontent.com/media/TimTecLLC/botproduct/main/catalog/TimTec_CATALOG_SOURCE.json" && test -s catalog/TimTec_CATALOG_SOURCE.json && ls -lh catalog/TimTec_CATALOG_SOURCE.json
+    buildCommand: mkdir -p catalog && curl -fsSL -o catalog/TimTec_CATALOG_SOURCE.json "https://media.githubusercontent.com/media/TimTecLLC/botproduct/073140471ae021cd00528b042b52ca6cc056773f/catalog/TimTec_CATALOG_SOURCE.json" && echo "b779fc831b375b5aafe3a15ff59e08e833ea3634a4829a214c2792674cd22538  catalog/TimTec_CATALOG_SOURCE.json" | sha256sum -c - && ls -lh catalog/TimTec_CATALOG_SOURCE.json
     staticPublishPath: .
     headers:
       - path: /*
