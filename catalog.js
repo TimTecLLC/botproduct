@@ -7,7 +7,18 @@
   }
   root.TimTecCatalog = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  const DOSES = ["1mg", "2mg", "5mg", "10mg", "15mg", "20mg", "30mg", "50mg"];
+  // Sep 9, 2026 A01/A02 price sheet packs, same as structure.timtec.org (ID/SMILES Search).
+  const DOSES = ["0.5mg", "1mg", "2mg", "5mg", "10mg", "15mg", "20mg", "30mg"];
+  const DOSE_LABELS = {
+    "0.5mg": "0.5 mg",
+    "1mg": "1 mg",
+    "2mg": "2 mg",
+    "5mg": "5 mg",
+    "10mg": "10 mg",
+    "15mg": "15 mg",
+    "20mg": "20 mg",
+    "30mg": "30 mg",
+  };
   const PAGE_SIZE = 12;
 
   // Official TimTec catalog IDs used on structure.timtec.org:
@@ -185,7 +196,7 @@
       stock: stockLabel(code, yesNo),
       lead: leadForLibrary(code, raw["Lead Time"] ?? raw.LeadTime),
       prices: DOSES.map((dose) => ({
-        dose,
+        dose: DOSE_LABELS[dose] || dose,
         price: displayPrice(raw[`Price_${dose}`]),
       })),
     };
@@ -271,7 +282,7 @@
     if (requested && /^[A-Za-z0-9_./-]+$/.test(requested) && !requested.includes("..")) {
       return requested;
     }
-    return "./catalog/TimTec_CATALOG_SOURCE.json?v=194361";
+    return "./catalog/TimTec_CATALOG_SOURCE.json?v=20261224";
   }
 
   return {

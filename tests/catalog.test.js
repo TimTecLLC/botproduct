@@ -154,9 +154,9 @@ test("full catalog maps A01 and A02 without labeling an A03 row as Orlando", () 
   const raw = JSON.parse(fs.readFileSync(fullPath, "utf8"));
   const loaded = api.filterCustomerCatalog(raw);
   const products = loaded.products;
-  assert.equal(raw.length, 194361);
-  assert.equal(loaded.kept, 162673);
-  assert.equal(loaded.filtered.total, 31688);
+  assert.equal(raw.length, 159398);
+  assert.equal(loaded.kept, 159398);
+  assert.equal(loaded.filtered.total, 0);
   assert.equal(products.every((product) => api.isTimTecCatalogId(product.id)), true);
   assert.equal(products.some((product) => /UZI\/|STT-|BBV-|BBS-|\*\*/.test(product.id)), false);
 
