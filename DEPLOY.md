@@ -5,9 +5,9 @@ Customer-facing stock depends on the catalog `Library` code:
 - **A01 and A02:** `In stock (Orlando, Florida): Yes` or `No`, with lead time **about 1 business day**.
 - **A03** (and A04, the same extended bucket used by list search): **Extended overseas stock**, lead time **1-3 weeks**. These rows are not labeled Orlando, even if an older stock column says Yes.
 
-The public JSON is **A01 + A02 only** (full A01 + full A02, 194,361 source rows, from Helix `catalog.db`). It does not currently contain A03 rows. Remaining milligrams are not shown.
+The public JSON is **A01 + A02 only** (159,398 official TimTec IDs, rebuilt 2026-12-24 from the live structure.timtec.org Search `catalog.db`, with prices from the Sep 9, 2026 A01/A02 sheet for packs 0.5, 1, 2, 5, 10, 15, 20, and 30 mg). It does not currently contain A03 rows. Remaining milligrams are not shown.
 
-Customer-facing search keeps only official TimTec catalog IDs (`ST`, `STA`, `STY`, `STX`, `HTS`, `SBB`, including `ST4`/`ST5` IDs). Supplier and alternate IDs such as `STT-`, `BBV-`, `BBS-`, `UZI/`, `A…/…`, asterisk-prefixed IDs, and numeric-only IDs are excluded at load time. After that filter the assistant lists **162,673** products.
+Customer-facing search keeps only official TimTec catalog IDs (`ST`, `STA`, `STY`, `STX`, `HTS`, `SBB`, including `ST4`/`ST5` IDs). Supplier and alternate IDs such as `STT-`, `BBV-`, `BBS-`, `UZI/`, `A…/…`, asterisk-prefixed IDs, and numeric-only IDs are excluded at load time. The file contains only those IDs, and the assistant lists **159,398** products.
 
 Contact on the page is TimTec, LLC, 1950 East Irlo Bronson Memorial Highway, Suite 301, Kissimmee, Florida 34744, phone 302-292-8500, fax 302-292-8520, timtec@timtec.org, www.timtec.org. CoA and SDS links open `https://structure.timtec.org/api/coa/pdf?id=` and `https://structure.timtec.org/api/msds/pdf?id=`.
 
