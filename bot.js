@@ -218,9 +218,18 @@
   async function loadCatalog() {
     const url = api.catalogRequestUrl(window.location.search);
     try {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const raw = await response.json();
+      let raw;
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        raw = await response.json();
+      } catch (primaryError) {
+        const fallback = api.catalogFallbackUrl(window.location.search);
+        if (!fallback) throw primaryError;
+        const response = await fetch(fallback);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        raw = await response.json();
+      }
       if (!Array.isArray(raw)) throw new Error("Catalog file is not a product list");
       const loaded = api.filterCustomerCatalog(raw);
       products = loaded.products;

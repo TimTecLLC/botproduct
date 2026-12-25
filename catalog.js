@@ -20,6 +20,10 @@
     "30mg": "30 mg",
   };
   const PAGE_SIZE = 12;
+  // Rebuilt Sep 9, 2026 pricing catalog (PR #12 merge). Loaded from GitHub media because the
+  // Render static build kept publishing the previous catalog JSON after that merge.
+  const CATALOG_MEDIA_URL =
+    "https://media.githubusercontent.com/media/TimTecLLC/botproduct/073140471ae021cd00528b042b52ca6cc056773f/catalog/TimTec_CATALOG_SOURCE.json";
 
   // Official TimTec catalog IDs used on structure.timtec.org:
   // ST (including ST4/ST5), STA, STY, STX, HTS, SBB, each followed by digits.
@@ -282,6 +286,12 @@
     if (requested && /^[A-Za-z0-9_./-]+$/.test(requested) && !requested.includes("..")) {
       return requested;
     }
+    return CATALOG_MEDIA_URL;
+  }
+
+  function catalogFallbackUrl(search) {
+    const params = new URLSearchParams(search || "");
+    if (params.get("catalog")) return "";
     return "./catalog/TimTec_CATALOG_SOURCE.json?v=20261224";
   }
 
@@ -317,5 +327,6 @@
     sdsUrl,
     inquiryMailto,
     catalogRequestUrl,
+    catalogFallbackUrl,
   };
 });
